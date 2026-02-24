@@ -27,32 +27,55 @@ const GamePage: React.FC = () => {
     receivedMessages,
     selectedBoardNumbers,
     startGame,
+    resetGameState,
   } = useCounter();
   const router = useRouter();
-  const [isUserInteracted, setIsUserInteracted] = useState<boolean>(false);
-  const reloads = () => {
-    setIsUserInteracted((prev) => !prev);
-  };
-  const redirectToGames = () => {
-    router.push(`/?telegram_id=${telegramId}&stake_amount=${stakeAmount}`);
-    reloads();
+  const [showWinnerModal, setShowWinnerModal] = useState<boolean>(false);
+  const [countdown, setCountdown] = useState<number>(5);
+
+  // Show winner modal when game is won
+  useEffect(() => {
+    if (won && winner) {
+      setShowWinnerModal(true);
+      setCountdown(5);
+    }
+  }, [won, winner]);
+
+  // Countdown timer for auto-redirect
+  useEffect(() => {
+    let timer: NodeJS.Timeout;
+    if (showWinnerModal && countdown > 0) {
+      timer = setTimeout(() => {
+        setCountdown(countdown - 1);
+      }, 1000);
+    } else if (showWinnerModal && countdown === 0) {
+      // Reset game state and redirect to board selection
+      resetGameState();
+      router.push(`/board`);
+    }
+    return () => clearTimeout(timer);
+  }, [showWinnerModal, countdown, router, resetGameState]);
+
+  const handleBingoClick = () => {
+    claimBingo();
   };
 
   return (
     <div className="min-h-screen main">
-      {isUserInteracted && (
+      {/* Winner Modal with Countdown */}
+      {showWinnerModal && (
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-          <div className="bg-white p-4 rounded-lg shadow-lg">
+          <div className="bg-white p-4 rounded-lg shadow-lg" data-testid="winner-modal">
             <h2 className="text-lg font-bold text-center mb-4 text-green-800">
               {winner} Won The Game
             </h2>
             <NotifyBoard userBoard={winnerBoard} />
-            <button
-              onClick={redirectToGames}
-              className="w-full mt-4 p-2 text-lg font-bold text-white bg-blue-600 rounded"
-            >
-              Play Again
-            </button>
+            <div className="mt-4 text-center">
+              <p className="text-gray-600 text-sm mb-2">Redirecting to board selection in</p>
+              <div className="text-4xl font-bold text-orange-500" data-testid="countdown">
+                {countdown}
+              </div>
+            </div>
           </div>
         </div>
       )}
@@ -107,17 +130,25 @@ const GamePage: React.FC = () => {
       </div>
 
       <button
-        onClick={reloads}
+        onClick={handleBingoClick}
+        data-testid="bingo-btn"
         className="w-full p-2 mt-2 text-2xl font-bold text-white bg-gradient-to-r from-orange-500 to-red-500 rounded-lg"
       >
         BINGO!
       </button>
 
       <div className="flex justify-between w-full px-4 mt-4">
-        <button className="px-6 py-2 text-white bg-blue-500 rounded-full sm:px-4 sm:py-1">
+        <button 
+          data-testid="refresh-game-btn"
+          className="px-6 py-2 text-white bg-blue-500 rounded-full sm:px-4 sm:py-1"
+        >
           Refresh
         </button>
-        <button className="px-6 py-2 text-white bg-orange-500 rounded-full sm:px-4 sm:py-1">
+        <button 
+          data-testid="leave-btn"
+          onClick={() => router.push('/board')}
+          className="px-6 py-2 text-white bg-orange-500 rounded-full sm:px-4 sm:py-1"
+        >
           Leave
         </button>
       </div>
