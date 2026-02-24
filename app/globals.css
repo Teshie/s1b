@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: white;
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+.text-four{
+  background-color: #F3F7EC;
+  font-size: smaller;
+}
+.status{
+  background-color: #FF8343;
+}
+.current{
+  background-color: #102C57;
+}
+.current-text{
+  color: white;
+}
+.main{
+  background-color: #496989;
+}
+.board{
+  background-color: #A1D6B2;
+}
+.header{
+  background-color: #B99470;
+}
+.numbers{
+  background-color: #B99470;
+box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+backdrop-filter: blur(4.5px);
+-webkit-backdrop-filter: blur(4.5px);
+border: 1px solid rgba(255, 255, 255, 0.89);
+}
+.boadr-main{
+  background-color: #FFDBB5;
+}
+.called-numbers{
+  background-color: #00712D;
+}
