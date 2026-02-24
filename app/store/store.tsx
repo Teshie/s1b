@@ -351,8 +351,7 @@ export const CounterProvider = ({ children }: { children: ReactNode }) => {
         selected_board_numbers: [...prev.selected_board_numbers, board],
       }));
 
-      // Trigger the "Start Game" sequence (similar to `StartGameSocketEvent` in Flutter)
-      startGame();
+      // Note: startGame is NOT called here - game validation happens on board click
     } else {
       console.error("WebSocket is not connected or is not open.");
     }
