@@ -60,9 +60,11 @@ interface CounterContextType {
   telegramId: number;
   stakeAmount: number;
   roomData: RoomData | null;
-  subscribeToGameRoom: (stakeAmount: number) => void; // Add this line
-  gameRoomState?: GameRoomState; // Add GameRoomState as a field
-  finalGameDetails?: GameDetails; // Add GameRoomState as a field
+  subscribeToGameRoom: (stakeAmount: number) => void;
+  gameRoomState?: GameRoomState;
+  finalGameDetails?: GameDetails;
+  isGameStarted: boolean;
+  resetGameState: () => void;
 }
 
 const CounterContext = createContext<CounterContextType | undefined>(undefined);
@@ -106,6 +108,7 @@ export const CounterProvider = ({ children }: { children: ReactNode }) => {
     win_amount: 0,
     user_board_number: 0,
   });
+  const [isGameStarted, setIsGameStarted] = useState<boolean>(false);
 
   const increment = () => setCount((prev) => prev + 1);
   const decrement = () => setCount((prev) => prev - 1);
