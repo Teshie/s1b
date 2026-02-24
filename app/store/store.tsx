@@ -436,6 +436,8 @@ export const CounterProvider = ({ children }: { children: ReactNode }) => {
         reconnectWebSocket,
         telegramId,
         stakeAmount,
+        isGameStarted,
+        resetGameState,
       }}
     >
       {children}
