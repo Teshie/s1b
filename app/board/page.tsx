@@ -183,19 +183,19 @@ const BoardSelectionPage: React.FC = () => {
       {showConfirmModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
           <div className="bg-white rounded-lg shadow-lg p-6 w-96" data-testid="confirm-modal">
-            <h2 className="text-lg font-bold mb-4 text-center">
+            <h2 className="text-lg font-bold mb-4 text-center text-gray-800">
               Confirm Board Selection
             </h2>
-            <p className="text-sm text-center mb-4">
+            <p className="text-sm text-center mb-4 text-gray-600">
               Are you sure you want to play with this board?
             </p>
             {currentBoard && (
               <div className="grid grid-cols-5 gap-1 my-2">
-                <div className="col-span-5 text-center font-bold">B I N G O</div>
+                <div className="col-span-5 text-center font-bold text-gray-800">B I N G O</div>
                 {currentBoard.flat().map((number, index) => (
                   <div
                     key={index}
-                    className="flex items-center justify-center w-8 h-8 text-sm bg-purple-200 rounded-md shadow-md"
+                    className="flex items-center justify-center w-8 h-8 text-sm bg-purple-200 rounded-md shadow-md text-gray-800"
                   >
                     {number === "FREE" ? "F" : number}
                   </div>
