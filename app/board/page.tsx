@@ -148,11 +148,11 @@ const BoardSelectionPage: React.FC = () => {
             </p>
             {currentBoard && (
               <div className="grid grid-cols-5 gap-1 my-2">
-                <div className="col-span-5 text-center font-bold">B I N G O</div>
+                <div className="col-span-5 text-center font-bold text-gray-800">B I N G O</div>
                 {currentBoard.flat().map((number, index) => (
                   <div
                     key={index}
-                    className="flex items-center justify-center w-8 h-8 text-sm bg-purple-200 rounded-md shadow-md"
+                    className="flex items-center justify-center w-8 h-8 text-sm bg-purple-200 rounded-md shadow-md text-gray-800"
                   >
                     {number === "FREE" ? "F" : number}
                   </div>
@@ -173,6 +173,11 @@ const BoardSelectionPage: React.FC = () => {
                 className="px-4 py-2 bg-green-500 text-white rounded"
               >
                 Go to Game
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
               </button>
             </div>
           </div>
