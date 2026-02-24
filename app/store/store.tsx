@@ -335,6 +335,9 @@ export const CounterProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const setPlayerBoard = (board: number) => {
+    // Set local userBoard state immediately
+    setUserBoard(board);
+    
     if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
       const setBoardRequest = {
         method: "set_board_number", // Matches the server's expected method name
