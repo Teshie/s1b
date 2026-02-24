@@ -245,6 +245,10 @@ export const CounterProvider = ({ children }: { children: ReactNode }) => {
       }
       if (response.body?.called_history) {
         setCalledNumbers(response.body.called_history);
+        // If there are called numbers, game has started
+        if (response.body.called_history.length > 0) {
+          setIsGameStarted(true);
+        }
       }
       if (response.request?.body?.board_number > 0) {
         setUserBoard(response.request?.body?.board_number);
@@ -256,6 +260,7 @@ export const CounterProvider = ({ children }: { children: ReactNode }) => {
       if (response?.body?.win_amount > 20) {
         setWon(true);
         setWinner(response?.body?.bingo_winner?.first_name);
+        setIsGameStarted(false); // Game ended
       }
       handleApiResponse(response);
 
