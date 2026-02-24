@@ -1,22 +1,25 @@
 'use client'
 import React, { useEffect } from "react";
-import { usePathname } from "next/navigation";
-import BingoBoard from "@/app/components/BingoBoard";
+import { usePathname, useRouter } from "next/navigation";
 
 const MainGate = () => {
-  const pathname = usePathname(); // Full path, e.g., /login/4202578281d24d33be7a5b53d39d0685-397753549
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
-    // Extract the token part
-    const token = pathname.split("/login/")[1]; // Get the dynamic token
-    if (token) {
-      console.log("Extracted Token:", token);
-      // Handle your token here
+    // Extract the token part and save it
+    const token = pathname.split("/login/")[1];
+    if (token && typeof window !== "undefined") {
+      localStorage.setItem("token", token);
+      console.log("Token saved to localStorage:", token);
     }
-  }, [pathname]);
+    // Redirect to board selection page
+    router.replace("/board");
+  }, [pathname, router]);
+
   return (
-    <div>
-      <BingoBoard  />
+    <div className="flex items-center justify-center min-h-screen bg-purple-400">
+      <div className="text-white text-xl">Loading...</div>
     </div>
   );
 };
