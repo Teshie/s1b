@@ -1,11 +1,8 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import BingoBoard from "../components/BingoBoard";
 import CurrentCall from "../components/CurrentCall";
 import PlayerBoard from "../components/PlayerBoard";
 import BingoNumbers from "../components/BingoNumbers";
-import BingoButton from "../components/BingoButton";
-import GameHeader from "../components/Header";
 import { useCounter } from "../store/store";
 import { useRouter } from "next/navigation";
 import NotifyBoard from "../components/NotifyBoard";
@@ -14,24 +11,21 @@ const GamePage: React.FC = () => {
   const {
     finalGameDetails,
     gameRoomState,
-    reload,
     winnerBoard,
     userBoard,
     winner,
-    stakeAmount,
-    telegramId,
     timeLeft,
     won,
     claimBingo,
     calledNumbers,
-    receivedMessages,
-    selectedBoardNumbers,
-    startGame,
     resetGameState,
   } = useCounter();
   const router = useRouter();
   const [showWinnerModal, setShowWinnerModal] = useState<boolean>(false);
   const [countdown, setCountdown] = useState<number>(5);
+
+  // Check if user has selected a board
+  const hasSelectedBoard = userBoard && userBoard > 0;
 
   // Show winner modal when game is won
   useEffect(() => {
@@ -121,37 +115,49 @@ const GamePage: React.FC = () => {
               <CurrentCall calledNumbers={calledNumbers} timeLeft={timeLeft} />
             </div>
             <div className="">
-              <PlayerBoard
-                userBoard={userBoard ?? finalGameDetails?.user_board_number}
-              />
+              {hasSelectedBoard ? (
+                <PlayerBoard
+                  userBoard={userBoard ?? finalGameDetails?.user_board_number}
+                />
+              ) : (
+                <div className="bg-orange-100 border-2 border-orange-400 rounded-lg p-6 text-center">
+                  <p className="text-orange-700 font-bold text-lg mb-2">No Board Selected</p>
+                  <p className="text-orange-600">Please wait until the game is finished</p>
+                </div>
+              )}
             </div>
           </div>
         </div>
       </div>
 
-      <button
-        onClick={handleBingoClick}
-        data-testid="bingo-btn"
-        className="w-full p-2 mt-2 text-2xl font-bold text-white bg-gradient-to-r from-orange-500 to-red-500 rounded-lg"
-      >
-        BINGO!
-      </button>
+      {/* Only show BINGO button and controls if board is selected */}
+      {hasSelectedBoard && (
+        <>
+          <button
+            onClick={handleBingoClick}
+            data-testid="bingo-btn"
+            className="w-full p-2 mt-2 text-2xl font-bold text-white bg-gradient-to-r from-orange-500 to-red-500 rounded-lg"
+          >
+            BINGO!
+          </button>
 
-      <div className="flex justify-between w-full px-4 mt-4">
-        <button 
-          data-testid="refresh-game-btn"
-          className="px-6 py-2 text-white bg-blue-500 rounded-full sm:px-4 sm:py-1"
-        >
-          Refresh
-        </button>
-        <button 
-          data-testid="leave-btn"
-          onClick={() => router.push('/board')}
-          className="px-6 py-2 text-white bg-orange-500 rounded-full sm:px-4 sm:py-1"
-        >
-          Leave
-        </button>
-      </div>
+          <div className="flex justify-between w-full px-4 mt-4">
+            <button 
+              data-testid="refresh-game-btn"
+              className="px-6 py-2 text-white bg-blue-500 rounded-full sm:px-4 sm:py-1"
+            >
+              Refresh
+            </button>
+            <button 
+              data-testid="leave-btn"
+              onClick={() => router.push('/board')}
+              className="px-6 py-2 text-white bg-orange-500 rounded-full sm:px-4 sm:py-1"
+            >
+              Leave
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 };
