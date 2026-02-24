@@ -399,6 +399,15 @@ export const CounterProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
+  const resetGameState = () => {
+    setIsGameStarted(false);
+    setWon(false);
+    setWinner(undefined);
+    setWinnerBoard(undefined);
+    setCalledNumbers([]);
+    setMatch([]);
+  };
+
   return (
     <CounterContext.Provider
       value={{
