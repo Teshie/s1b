@@ -6,8 +6,8 @@ interface BingoNumbersProps {
 }
 
 const CurrentCall: React.FC<BingoNumbersProps> = ({ calledNumbers, timeLeft }) => {
-  const [isUserInteracted, setIsUserInteracted] = useState(false);
   const audioContextRef = useRef<AudioContext | null>(null);
+  const [audioInitialized, setAudioInitialized] = useState(false);
   
   const currentCall = calledNumbers?.slice(-1)[0];
   const lastFour = calledNumbers?.slice(-4);
@@ -40,33 +40,29 @@ const CurrentCall: React.FC<BingoNumbersProps> = ({ calledNumbers, timeLeft }) =
     }
   };
 
-  // Initialize the audio context after user interaction
-  const handlePlayButtonClick = () => {
-    if (!audioContextRef.current) {
-      audioContextRef.current = new (window.AudioContext)();
-    }
-    setIsUserInteracted(true);  // Enable autoplay after user clicks the play button
-  };
+  // Initialize audio on first user interaction with the page
+  useEffect(() => {
+    const initAudio = () => {
+      if (!audioContextRef.current) {
+        audioContextRef.current = new (window.AudioContext)();
+        setAudioInitialized(true);
+      }
+    };
+    
+    // Listen for any click to initialize audio
+    document.addEventListener('click', initAudio, { once: true });
+    return () => document.removeEventListener('click', initAudio);
+  }, []);
 
   // Play audio when a new number is called
   useEffect(() => {
-    if (isUserInteracted && currentCall !== undefined) {
+    if (audioInitialized && currentCall !== undefined) {
       playNumberAudio(currentCall);
     }
-  }, [currentCall, isUserInteracted]);
+  }, [currentCall, audioInitialized]);
 
   return (
     <div className="w-full text-sm text-center mb-4">
-      {/* Play Button */}
-      {!isUserInteracted && (
-        <button
-          onClick={handlePlayButtonClick}
-          className="mb-4 p-2 bg-blue-500 text-white rounded"
-        >
-          Play
-        </button>
-      )}
-
       <div className="p-2 status rounded-lg flex justify-between items-center text-sm font-bold mb-2">
         <p>{timeLeft === 0 ? "Status" : "Countdown"}</p>
         <p className="text-sm font-bold text-white">{timeLeft !== null ? timeLeft : "Wait"}</p>
