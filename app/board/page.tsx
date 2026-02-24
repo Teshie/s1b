@@ -178,11 +178,6 @@ const BoardSelectionPage: React.FC = () => {
           </div>
         </div>
       )}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Confirm Board Selection Modal */}
       {showConfirmModal && (
