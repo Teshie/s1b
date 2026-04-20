@@ -1,0 +1,97 @@
+"use client";
+
+import React, { useEffect } from "react";
+import boards from "../data/board.json";
+import { usePathname } from "next/navigation";
+import { useCounter } from "../store/store";
+
+const BoardSelectionView: React.FC = () => {
+  const pathname = usePathname();
+
+  const {
+    gameRoomState,
+    selectedBoardNumbers,
+    setBoardNumber,
+    setPlayerBoard,
+    reconnectWebSocket,
+    setCurrentView,
+  } = useCounter();
+
+  // Handle token extraction from URL (authentication)
+  useEffect(() => {
+    const token = pathname.split("/login/")[1];
+    if (token && typeof window !== "undefined") {
+      localStorage.setItem("token", token);
+      console.log("Token saved from board view:", token);
+    }
+  }, [pathname]);
+
+  const handleBoardClick = (boardNumber: number) => {
+    setBoardNumber(boardNumber);
+    setPlayerBoard(boardNumber);
+    // Swap view in-place instead of navigating — no loading delay
+    setCurrentView("game");
+  };
+
+  return (
+    <div
+      data-testid="board-selection-view"
+      className="flex flex-col items-center min-h-screen bg-purple-400"
+    >
+      <div className="mb-4 bg-purple-700 w-full rounded-b-xl">
+        <div className="flex mt-2 text-black justify-around items-center space-x-4 mb-4">
+          <div className="text-center w-24 bg-white rounded-full p-1">
+            <p className="text-sm">Balance</p>
+            <p className="text-sm font-bold">-</p>
+          </div>
+          <div className="text-center w-24 bg-white rounded-full p-1">
+            <p className="text-sm">Stake</p>
+            <p className="text-sm font-bold">{gameRoomState?.stake_amount}</p>
+          </div>
+          <div className="text-center w-24 bg-white rounded-full p-1">
+            <p className="text-sm">Start in</p>
+            <p className="text-sm font-bold">
+              {gameRoomState?.time_left ?? "Wait"}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h2 className="text-white text-lg font-bold mb-4">Select Your Board</h2>
+
+      <div className="grid grid-cols-10 gap-2 sm:grid-cols-5">
+        {boards.map((_, index) => {
+          const boardNumber = index + 1;
+          const isSelected = selectedBoardNumbers.includes(boardNumber);
+          return (
+            <button
+              key={index}
+              data-testid={`board-btn-${boardNumber}`}
+              onClick={() => handleBoardClick(boardNumber)}
+              className={`flex items-center justify-center w-7 h-7 text-lg font-bold rounded-md shadow-md sm:w-8 sm:h-8 ${
+                isSelected ? "bg-red-500 text-white" : "bg-purple-300"
+              }`}
+              disabled={isSelected}
+            >
+              {boardNumber}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex justify-center w-full px-4 mt-4">
+        <button
+          data-testid="refresh-btn"
+          onClick={reconnectWebSocket}
+          className="px-6 py-2 text-white bg-blue-500 rounded-full sm:px-4 sm:py-1"
+        >
+          Refresh
+        </button>
+      </div>
+
+      <p className="mt-4 text-sm">© Arada Bingo 2024</p>
+    </div>
+  );
+};
+
+export default BoardSelectionView;

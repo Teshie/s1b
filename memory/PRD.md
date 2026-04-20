@@ -49,6 +49,23 @@ Refactor the Bingo game flow:
 - `/app/app/components/CurrentCall.tsx` - Removed Play button
 - `/app/app/store/store.tsx` - Added isGameStarted, resetGameState, fixed setPlayerBoard
 
+### Session 2 - Single-Page State-Switch Refactor (Jan 2026)
+- [x] Added `currentView: 'board' | 'game'` + `setCurrentView` to store
+- [x] Extracted `BoardSelectionView.tsx` from `/board` route (state-switch, no `router.push`)
+- [x] Extracted `GameView.tsx` from `/game` route (countdown + leave use state-switch)
+- [x] Created `GameContainer.tsx` that renders one view based on `currentView`
+- [x] `/`, `/board`, `/game` routes all render `<GameContainer />` (no redirects, no loading flash)
+- [x] Board → Game and Game → Board transitions now instant (no route change)
+
+### Files Added/Modified (Session 2)
+- `/app/app/components/BoardSelectionView.tsx` (new)
+- `/app/app/components/GameView.tsx` (new)
+- `/app/app/components/GameContainer.tsx` (new)
+- `/app/app/page.tsx` - Renders GameContainer directly (no redirect)
+- `/app/app/board/page.tsx` - Renders GameContainer, sets view to 'board'
+- `/app/app/game/page.tsx` - Renders GameContainer, sets view to 'game'
+- `/app/app/store/store.tsx` - `currentView` state + setter
+
 ## Prioritized Backlog
 
 ### P0 (Critical)

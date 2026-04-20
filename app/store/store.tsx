@@ -65,6 +65,8 @@ interface CounterContextType {
   finalGameDetails?: GameDetails;
   isGameStarted: boolean;
   resetGameState: () => void;
+  currentView: "board" | "game";
+  setCurrentView: (view: "board" | "game") => void;
 }
 
 const CounterContext = createContext<CounterContextType | undefined>(undefined);
@@ -109,6 +111,7 @@ export const CounterProvider = ({ children }: { children: ReactNode }) => {
     user_board_number: 0,
   });
   const [isGameStarted, setIsGameStarted] = useState<boolean>(false);
+  const [currentView, setCurrentView] = useState<"board" | "game">("board");
 
   const increment = () => setCount((prev) => prev + 1);
   const decrement = () => setCount((prev) => prev - 1);
@@ -440,6 +443,8 @@ export const CounterProvider = ({ children }: { children: ReactNode }) => {
         stakeAmount,
         isGameStarted,
         resetGameState,
+        currentView,
+        setCurrentView,
       }}
     >
       {children}
